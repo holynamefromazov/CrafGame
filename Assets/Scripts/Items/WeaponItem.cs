@@ -1,6 +1,6 @@
 using UnityEngine;
 
-[CreateAssetMenu(fileName = "WeaponItem", menuName = "My Objects/WeaponItem")]
+[CreateAssetMenu(fileName = "WeaponItem", menuName = "My objects/WeaponItem")]
 public class WeaponItem : BaseItem, IWeapon
 {
     [Header("Weapon Item Properties")]
@@ -8,10 +8,4 @@ public class WeaponItem : BaseItem, IWeapon
     public float Damage => _damage;
     [SerializeField] private float _range;
     public float Range => _range;
-
-    private void OnEnable()
-    {
-        _category = ItemCategory.Weapon;
-    }
-
 }

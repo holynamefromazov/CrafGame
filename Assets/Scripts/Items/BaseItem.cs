@@ -1,15 +1,6 @@
 using UnityEngine;
 
-public enum ItemCategory
-{
-    Consumable,
-    Weapon,
-    Tool,
-    Resource,
-    Quest
-}
-
-[CreateAssetMenu(fileName = "BaseItem", menuName = "My Objects/BaseItem")]
+[CreateAssetMenu(fileName = "BaseItem", menuName = "My objects/BaseItem")]
 public class BaseItem : ScriptableObject
 {
     [Header("Base Item Properties")]
@@ -17,12 +8,14 @@ public class BaseItem : ScriptableObject
     public string ID => _id;
     [SerializeField] private string _itemName;
     public string ItemName => _itemName;
-    [SerializeField] protected ItemCategory _category;
-    public ItemCategory Category => _category;
+    [SerializeField] private GameObject _itemPrefab;
+    public GameObject ItemPrefab => _itemPrefab;
     [SerializeField] private Sprite _itemIcon;
     public Sprite ItemIcon => _itemIcon;
     [SerializeField] private float _weight = 0.1f;
-    public float Weight { get => _weight; set => _weight = Mathf.Max(0.1f, value); }
+    public float Weight => _weight;
+    [SerializeField, TextArea] private string _description;
+    public string Description => _description;
 #if UNITY_EDITOR
     private void OnEnable()
     {
@@ -31,6 +24,12 @@ public class BaseItem : ScriptableObject
     protected void OnValidate()
     {
         IdAndNameSetup();
+        if (_itemPrefab == null)
+        {
+            Debug.LogWarning($"{GetType()} '{name}' does not have a prefab assigned.", this);
+        }
+
+        _weight = Mathf.Max(0.1f, _weight);
 
         if (_itemIcon == null)
         {

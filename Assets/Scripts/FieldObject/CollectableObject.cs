@@ -3,6 +3,12 @@ using UnityEngine;
 public class CollectableObject : MonoBehaviour, ICollectable
 {
     [SerializeField] private ItemComponent _itemComponent;
+    private SimpleObjectsPool _pool;
+    public SimpleObjectsPool Pool
+    {
+        set => _pool ??= value;
+    }
+
     private void Awake()
     {
         if (_itemComponent == null && !TryGetComponent(out _itemComponent))
@@ -27,7 +33,10 @@ public class CollectableObject : MonoBehaviour, ICollectable
             return false;
         }
         inventory.AddItem(_itemComponent.Item);
-        Destroy(gameObject);
+        if (_pool == null || !_pool.Release(gameObject))
+        {
+            Destroy(gameObject);
+        }
         return true;
     }
 }

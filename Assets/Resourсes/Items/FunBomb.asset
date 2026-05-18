@@ -14,8 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SpecialItem
   _id: fun_bomb
   _itemName: Fun Bomb
-  _category: 1
+  _itemPrefab: {fileID: 8136914535476502858, guid: b6623acd9a9a38642b95da9c3f20ce97, type: 3}
   _itemIcon: {fileID: 10905, guid: 0000000000000000f000000000000000, type: 0}
   _weight: 0.1
+  _description: "\u0428\u0443\u0442\u043B\u0438\u0432\u0430\u044F \u0431\u043E\u043C\u0431\u0430,
+    \u043D\u0435 \u043D\u0430\u043D\u043E\u0441\u0438\u0442 \u0443\u0440\u043E\u043D."
   _specialCategory: 0
-  _specialEffectDescription: 
