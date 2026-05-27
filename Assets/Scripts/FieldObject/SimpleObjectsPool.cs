@@ -6,39 +6,10 @@ public class SimpleObjectsPool
     private int _maxSize;
     private Stack<GameObject> _inactiveObjects;
 
-    public SimpleObjectsPool(GameObject prefab, int initialSize = 10, int maxSize = 100)
+    public SimpleObjectsPool(int initialSize = 10, int maxSize = 100)
     {
         _maxSize = maxSize;
         _inactiveObjects = new Stack<GameObject>(initialSize);
-
-        for (int i = 0; i < initialSize; i++)
-        {
-            GameObject obj = Object.Instantiate(prefab);
-            obj.gameObject.SetActive(false);
-            _inactiveObjects.Push(obj);
-        }
-    }
-
-    public SimpleObjectsPool(GameObject[] prefabs, int? index = null, int initialSize = 10, int maxSize = 100)
-    {
-        _maxSize = maxSize;
-        _inactiveObjects = new Stack<GameObject>(initialSize);
-
-        for (int i = 0; i < initialSize; i++)
-        {
-            GameObject obj;
-            if (index == null)
-            {
-
-                obj = Object.Instantiate(prefabs[Random.Range(0, prefabs.Length)]);
-            }
-            else
-            {
-                obj = Object.Instantiate(prefabs[(int)index]);
-            }
-            obj.gameObject.SetActive(false);
-            _inactiveObjects.Push(obj);
-        }
     }
     public GameObject Get()
     {
@@ -55,6 +26,7 @@ public class SimpleObjectsPool
         if (_inactiveObjects.Count < _maxSize)
         {
             obj.gameObject.SetActive(false);
+            obj.transform.position = Vector3.zero;
             _inactiveObjects.Push(obj);
             return true; // Successfully released back to the pool
         }

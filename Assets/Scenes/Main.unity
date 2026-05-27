@@ -250,7 +250,8 @@ Transform:
   m_LocalPosition: {x: 0, y: 0.5, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 1197189360}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &326757163
@@ -266,6 +267,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RandomSpawner
   spawnSettings: {fileID: 11400000, guid: b63b3d6299edf534da9cb0aaccf156df, type: 2}
+  poolNode: {fileID: 1197189360}
+  parentNodeForSpawnedObjects: {fileID: 326757162}
 --- !u!114 &326757164
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -659,6 +662,37 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1197189359
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1197189360}
+  m_Layer: 0
+  m_Name: PoolObjects
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1197189360
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1197189359}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 326757162}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1443262699
 GameObject:
   m_ObjectHideFlags: 0
@@ -767,7 +801,8 @@ MonoBehaviour:
   _inventory: {fileID: 1443262707}
   _inputReader: {fileID: 1443262712}
   _playerCamera: {fileID: 1443262710}
-  _interactionRange: 3
+  _interactionRange: 2
+  _interactionRadius: 0.3
   _interactionLayerMask:
     serializedVersion: 2
     m_Bits: 64
@@ -787,7 +822,7 @@ MonoBehaviour:
   _inputReader: {fileID: 1443262712}
   _mouseCameraRotationSensitivity: 0.3
   _gamepadCameraRotationSensitivity: 2
-  _verticalRotationLimit: 60
+  _verticalRotationLimit: 75
 --- !u!114 &1443262711
 MonoBehaviour:
   m_ObjectHideFlags: 0

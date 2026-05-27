@@ -3,10 +3,10 @@ using UnityEngine;
 public class CollectableObject : MonoBehaviour, ICollectable
 {
     [SerializeField] private ItemComponent _itemComponent;
-    private SimpleObjectsPool _pool;
-    public SimpleObjectsPool Pool
+    private ISpawner _spawner;
+    public ISpawner Spawner
     {
-        set => _pool ??= value;
+        set => _spawner ??= value;
     }
 
     private void Awake()
@@ -33,7 +33,11 @@ public class CollectableObject : MonoBehaviour, ICollectable
             return false;
         }
         inventory.AddItem(_itemComponent.Item);
-        if (_pool == null || !_pool.Release(gameObject))
+        if (_spawner != null)
+        {
+            _spawner.Despawn(gameObject);
+        }
+        else
         {
             Destroy(gameObject);
         }

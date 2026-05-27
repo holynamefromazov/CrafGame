@@ -7,6 +7,7 @@ public class PlayerInteraction : MonoBehaviour
     [SerializeField] private InputReader _inputReader;
     [SerializeField] private PlayerCamera _playerCamera;
     [SerializeField] private float _interactionRange = 1f;
+    [SerializeField] private float _interactionRadius = 0.1f;
     [SerializeField] private LayerMask _interactionLayerMask = 1 << 6; // Default to "Interactive" layer
     private RaycastHit _hitInfo;
     private void Start()
@@ -32,7 +33,7 @@ public class PlayerInteraction : MonoBehaviour
 
     private void OnInteract()
     {
-        if (_playerCamera.GetRayCastHit(out _hitInfo, _interactionRange, _interactionLayerMask))
+        if (_playerCamera.GetSphereCastHit(out _hitInfo, _interactionRadius, _interactionRange, _interactionLayerMask))
         {
             if (_hitInfo.collider.TryGetComponent(out IInteractable interactable))
             {
@@ -49,5 +50,14 @@ public class PlayerInteraction : MonoBehaviour
             Debug.Log("No interactable or collectable object in range.");
         }
 
+    }
+
+    private void OnDrawGizmosSelected()
+    {
+        if (_playerCamera != null)
+        {
+            Gizmos.color = Color.skyBlue;
+            Gizmos.DrawWireSphere(_playerCamera.transform.position + _playerCamera.transform.forward * _interactionRange, _interactionRadius);
+        }
     }
 }

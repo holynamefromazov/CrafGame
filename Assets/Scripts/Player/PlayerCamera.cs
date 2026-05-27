@@ -53,6 +53,11 @@ public class PlayerCamera : MonoBehaviour
         return Physics.Raycast(GetCameraRay(), out hitInfo, range, layerMask);
     }
 
+    public bool GetSphereCastHit(out RaycastHit hitInfo, float radius, float range, LayerMask layerMask)
+    {
+        return Physics.SphereCast(GetCameraRay(), radius, out hitInfo, range, layerMask);
+    }
+
     public bool GetRayCastHit(out RaycastHit hitInfo, float range = 100f)
     {
         return GetRayCastHit(out hitInfo, range, ~0);
