@@ -2,37 +2,27 @@ using UnityEngine;
 
 public class CollectableObject : MonoBehaviour, ICollectable
 {
-    [SerializeField] private ItemComponent _itemComponent;
+    private BaseItem _currentItem;
+    public BaseItem CurrentItem
+    {
+        get => _currentItem;
+        set => _currentItem ??= value; // if _currentItem is null, assign value
+    }
     private ISpawner _spawner;
     public ISpawner Spawner
     {
-        set => _spawner ??= value;
+        set => _spawner ??= value; // if _spawner is null, assign value
     }
 
-    private void Awake()
-    {
-        if (_itemComponent == null && !TryGetComponent(out _itemComponent))
-        {
-            Debug.LogError("ItemComponent not found in " + gameObject.name, this);
-        }
-        else if (_itemComponent.Item == null)
-        {
-            Debug.LogError("BaseItem not assigned in ItemComponent of " + gameObject.name, this);
-        }
-    }
     public bool Collect(PlayerInventory inventory)
     {
-        if (_itemComponent == null)
+        if (_currentItem == null)
         {
-            Debug.LogError("ItemComponent not found in " + gameObject.name, this);
+            Debug.LogError("Current item not found in " + gameObject.name, this);
             return false;
         }
-        else if (_itemComponent.Item == null)
-        {
-            Debug.LogError("BaseItem not assigned in ItemComponent of " + gameObject.name, this);
-            return false;
-        }
-        inventory.AddItem(_itemComponent.Item);
+
+        inventory.AddItem(_currentItem);
         if (_spawner != null)
         {
             _spawner.Despawn(gameObject);

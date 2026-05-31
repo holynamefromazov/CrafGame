@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-public class PlayerInventory : MonoBehaviour
+public class PlayerInventory : MonoBehaviour, ISaveable
 {
     [SerializeField] private List<InventorySlot> _inventorySlots = new();
     [SerializeField] private float _maxWeight = 50f;
@@ -10,6 +10,14 @@ public class PlayerInventory : MonoBehaviour
     public bool IsEncumbered => TotalWeight > _maxWeight;
     public float TotalWeight { get; private set; }
     public event System.Action OnInventoryChanged;
+    private void Awake()
+    {
+        SaveManager.Instance.Register(this);
+    }
+    private void OnDestroy()
+    {
+        SaveManager.Instance.Unregister(this);
+    }
 
     private void CalculateTotalWeight()
     {
@@ -141,6 +149,25 @@ public class PlayerInventory : MonoBehaviour
         TotalWeight = 0f;
         OnInventoryChanged?.Invoke();
     }
+    public void Save(SaveData data)
+    {
+        foreach (var slot in _inventorySlots)
+        {
+            InventorySlotData slotData = new InventorySlotData(slot.Item.ID, slot.Quantity);
+            data.playerData.inventory.slots.Add(slotData);
+        }
+    }
+
+    public void Load(SaveData data)
+    {
+        ClearInventory();
+
+        foreach (var slotData in data.playerData.inventory.slots)
+        {
+            BaseItem item = ItemsAssetsRegistry.GetItemById(slotData.baseItemid);
+            AddItem(item, slotData.amount);
+        }
+    }
 
 #if UNITY_EDITOR
 
@@ -154,5 +181,6 @@ public class PlayerInventory : MonoBehaviour
         }
         Debug.Log($"Total Inventory Weight: {TotalWeight}");
     }
+
 #endif
 }

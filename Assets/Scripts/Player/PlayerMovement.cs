@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class PlayerMovement : MonoBehaviour
+public class PlayerMovement : MonoBehaviour, ISaveable
 {
     [SerializeField] private CharacterController _characterController;
     [SerializeField] private InputReader _inputReader;
@@ -12,6 +12,16 @@ public class PlayerMovement : MonoBehaviour
     private Vector3 _desiredMove;
     private float _verticalVelocity;
     private bool isGrounded => _characterController.isGrounded;
+
+    private void Awake()
+    {
+        SaveManager.Instance.Register(this);
+    }
+
+    private void OnDestroy()
+    {
+        SaveManager.Instance.Unregister(this);
+    }
 
     private void OnEnable()
     {
@@ -62,5 +72,17 @@ public class PlayerMovement : MonoBehaviour
             _verticalVelocity = -2f;
         }
         _characterController.Move((_desiredMove * _moveSpeed + Vector3.up * _verticalVelocity) * deltaTime);
+    }
+
+    public void Save(SaveData data)
+    {
+        data.playerData.position = (Vector3Serializable)transform.position;
+        data.playerData.rotation = (QuaternionSerializable)transform.rotation;
+    }
+
+    public void Load(SaveData data)
+    {
+        transform.position = data.playerData.position.ToVector3();
+        transform.rotation = data.playerData.rotation.ToQuaternion();
     }
 }

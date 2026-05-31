@@ -12,10 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c2da6caceec4c7544b6eaeb790d75ad8, type: 3}
   m_Name: SpawnSettings
   m_EditorClassIdentifier: Assembly-CSharp::BaseSpawnSettings
-  _prefab:
-  - {fileID: 8136914535476502858, guid: fa0511327679685459feb22f08327dd8, type: 3}
-  - {fileID: 8136914535476502858, guid: 41007e555de951e40979f52484bdb66c, type: 3}
-  - {fileID: 4767984089754469179, guid: e03a5c70e7265844da3c1a189e0bcbe6, type: 3}
-  - {fileID: 8136914535476502858, guid: e4c468711a2a42f41875e8125ace3c55, type: 3}
+  _items:
+  - {fileID: 11400000, guid: f9bda9ac613838b4b95c54bf4c0b2a3b, type: 2}
+  - {fileID: 11400000, guid: 580b18ce46a374249888baf7192e9f2e, type: 2}
+  - {fileID: 11400000, guid: f7e44338dcdb2754488a1beec8b67462, type: 2}
+  - {fileID: 11400000, guid: c3639d4fe667b2d4daa488b0ca73509b, type: 2}
   _initialPoolSize: 10
   _maxPoolSize: 15

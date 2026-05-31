@@ -12,7 +12,6 @@ GameObject:
   - component: {fileID: 8889193693814331546}
   - component: {fileID: 5131033046357332991}
   - component: {fileID: 6322570611618163932}
-  - component: {fileID: -305423432088842753}
   - component: {fileID: 4578315716108466822}
   m_Layer: 6
   m_Name: Stick
@@ -114,19 +113,6 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1, y: 1, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
---- !u!114 &-305423432088842753
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4767984089754469179}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b1016b995302a714096a639d9624d60c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ItemComponent
-  _item: {fileID: 11400000, guid: c3639d4fe667b2d4daa488b0ca73509b, type: 2}
 --- !u!114 &4578315716108466822
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -139,4 +125,3 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: afc2bcc0bd07f804ea970a64e6e5ab3f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CollectableObject
-  _itemComponent: {fileID: -305423432088842753}

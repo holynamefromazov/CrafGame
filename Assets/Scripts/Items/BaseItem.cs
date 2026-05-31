@@ -16,6 +16,7 @@ public class BaseItem : ScriptableObject
     public float Weight => _weight;
     [SerializeField, TextArea] private string _description;
     public string Description => _description;
+
 #if UNITY_EDITOR
     private void OnEnable()
     {
@@ -47,6 +48,24 @@ public class BaseItem : ScriptableObject
         {
             _id = _id.ToLower().Replace(" ", "_");
         }
+
+        if (CheckForDuplicateId(_id))
+        {
+            Debug.LogError($"{GetType()} '{name}' has a duplicate ID '{_id}'. It must be unique for save systems.", this);
+        }
+    }
+
+    private bool CheckForDuplicateId(string id)
+    {
+        BaseItem[] items = Resources.FindObjectsOfTypeAll<BaseItem>();
+        foreach (BaseItem item in items)
+        {
+            if (item.ID == id && item != this)
+            {
+                return true;
+            }
+        }
+        return false;
     }
 #endif
 }

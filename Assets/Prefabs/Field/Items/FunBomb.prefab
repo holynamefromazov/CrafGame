@@ -13,7 +13,6 @@ GameObject:
   - component: {fileID: 8929245002718878830}
   - component: {fileID: 3385622419500494328}
   - component: {fileID: 4236841497932934462}
-  - component: {fileID: 5400908016097580722}
   m_Layer: 6
   m_Name: FunBomb
   m_TagString: Untagged
@@ -126,17 +125,3 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: afc2bcc0bd07f804ea970a64e6e5ab3f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CollectableObject
-  _itemComponent: {fileID: 5400908016097580722}
---- !u!114 &5400908016097580722
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8136914535476502858}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b1016b995302a714096a639d9624d60c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ItemComponent
-  _item: {fileID: 11400000, guid: f7e44338dcdb2754488a1beec8b67462, type: 2}

@@ -7,12 +7,11 @@ public class ItemsOnFieldGenerator : MonoBehaviour
     [SerializeField] private Vector2 _spawnAreaSize = new Vector2(100, 100);
     [SerializeField] private Vector3 _spawnAreaPositionOffset = Vector3.zero;
 
-    [ContextMenu("Generate")]
-
     private void Start()
     {
         GenerateItems();
     }
+
     [ContextMenu("Generate")]
     public void GenerateItems()
     {

@@ -4,8 +4,8 @@ using UnityEngine;
 [CreateAssetMenu(fileName = "SpawnSettings", menuName = "My Settings/Spawn Settings", order = 0)]
 public class BaseSpawnSettings : ScriptableObject
 {
-    [SerializeField] private GameObject[] _prefab;
-    public GameObject[] Prefab => _prefab;
+    [SerializeField] private BaseItem[] _items;
+    public BaseItem[] Items => _items;
     [SerializeField] private int _initialPoolSize = 10;
     public int InitialSize => _initialPoolSize;
     [SerializeField] private int _maxPoolSize = 100;
@@ -14,17 +14,17 @@ public class BaseSpawnSettings : ScriptableObject
 #if UNITY_EDITOR
     private void OnValidate()
     {
-        if (_prefab == null || _prefab.Length == 0)
+        if (_items == null || _items.Length == 0)
         {
-            Debug.LogWarning($"{GetType()} '{name}' has no prefabs assigned.", this);
+            Debug.LogWarning($"{GetType()} '{name}' has no items added in list.", this);
         }
 
-        for (int i = 0; i < _prefab.Length; i++)
+        for (int i = 0; i < _items.Length; i++)
         {
-            var prefab = _prefab[i];
-            if (prefab == null)
+            var item = _items[i];
+            if (item == null)
             {
-                Debug.LogWarning($"{GetType()} '{name}' has a null prefab at index {i}.", this);
+                Debug.LogWarning($"{GetType()} '{name}' has a null item at index {i}.", this);
             }
         }
 
