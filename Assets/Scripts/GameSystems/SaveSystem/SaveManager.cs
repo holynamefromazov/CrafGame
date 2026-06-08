@@ -10,7 +10,6 @@ public class SaveManager : MonoBehaviour
     private string savePath => Application.persistentDataPath + "/" + saveFileName;
 
     private void Awake() => Instance = this;
-
     public void Register(ISaveable saveable) => saveableObjects.Add(saveable);
     public void Unregister(ISaveable saveable) => saveableObjects.Remove(saveable);
     public void NewGame()
