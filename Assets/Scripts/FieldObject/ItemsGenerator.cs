@@ -1,29 +1,32 @@
 using UnityEngine;
 
-public class ItemsOnFieldGenerator : MonoBehaviour
+public class ItemsGenerator : MonoBehaviour
 {
     [SerializeField] private GameObject _spawner;
+    private ISpawner _spawnerComponent;
     [SerializeField] private int _count = 10;
     [SerializeField] private Vector2 _spawnAreaSize = new Vector2(100, 100);
     [SerializeField] private Vector3 _spawnAreaPositionOffset = Vector3.zero;
 
-    private void Start()
+    public void Initialize(SaveManager saveManager)
     {
-        GenerateItems();
-    }
-
-    [ContextMenu("Generate")]
-    public void GenerateItems()
-    {
-        if (_spawner == null || _spawner.TryGetComponent(out ISpawner spawner) == false)
+        if (_spawner == null || _spawner.TryGetComponent(out _spawnerComponent) == false)
         {
             Debug.LogError("Spawner not found in " + gameObject.name, this);
             return;
         }
-
+        _spawnerComponent.Initialize(saveManager);
+    }
+    private void Start()
+    {
+        GenerateItems();
+    }
+    [ContextMenu("Generate")]
+    public void GenerateItems()
+    {
         for (int i = 0; i < _count; i++)
         {
-            spawner.Spawn(TakeSpawnPosition(), Quaternion.identity);
+            _spawnerComponent.Spawn(TakeSpawnPosition(), Quaternion.identity);
         }
     }
 

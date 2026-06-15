@@ -1,7 +1,7 @@
 using System;
 using UnityEngine;
 
-[CreateAssetMenu(fileName = "SpawnSettings", menuName = "My Settings/Spawn Settings", order = 0)]
+[CreateAssetMenu(fileName = "SpawnSettings", menuName = "My Settings/Spawn Settings", order = 1)]
 public class BaseSpawnSettings : ScriptableObject
 {
     [SerializeField] private BaseItem[] _items;

@@ -1,22 +1,24 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class PlayerInventory : MonoBehaviour, ISaveable
+public class PlayerInventory : ISaveable, IDisposable
 {
-    [SerializeField] private List<InventorySlot> _inventorySlots = new();
-    [SerializeField] private float _maxWeight = 50f;
-    [SerializeField] private float _criticalWeight = 70f;
+    private SaveManager _saveManager;
+    private List<InventorySlot> _inventorySlots = new();
+    private float _maxWeight;
+    private float _criticalWeight;
     public bool IsOverEncumbered => TotalWeight > _criticalWeight;
     public bool IsEncumbered => TotalWeight > _maxWeight;
     public float TotalWeight { get; private set; }
-    public event System.Action OnInventoryChanged;
-    private void Awake()
+    public event Action OnInventoryChanged;
+
+    public PlayerInventory(GameSettings settings, SaveManager saveManager)
     {
-        SaveManager.Instance.Register(this);
-    }
-    private void OnDestroy()
-    {
-        SaveManager.Instance.Unregister(this);
+        _maxWeight = settings.inventoryMaxWeight;
+        _criticalWeight = settings.inventoryCriticalWeight;
+        _saveManager = saveManager;
+        saveManager.Register(this);
     }
 
     private void CalculateTotalWeight()
@@ -169,18 +171,8 @@ public class PlayerInventory : MonoBehaviour, ISaveable
         }
     }
 
-#if UNITY_EDITOR
-
-    [ContextMenu("Debug Print Inventory")]
-    public void DebugPrintInventory()
+    public void Dispose()
     {
-        Debug.Log("Current Inventory:");
-        foreach (var slot in _inventorySlots)
-        {
-            Debug.Log($"- {slot.Item.ItemName} x{slot.Quantity} (Total Weight: {slot.Item.Weight * slot.Quantity})");
-        }
-        Debug.Log($"Total Inventory Weight: {TotalWeight}");
+        _saveManager?.Unregister(this);
     }
-
-#endif
 }

@@ -1,25 +1,20 @@
-using UnityEngine;
-using UnityEngine.Assertions;
 
-public class PlayerCombat : MonoBehaviour
+using System;
+using UnityEngine;
+
+public class PlayerCombat : IDisposable
 {
-    [SerializeField] private PlayerEquipment _equipment;
-    [SerializeField] private InputReader _inputReader;
-    [SerializeField] private PlayerCamera _playerCamera;
+    private PlayerEquipment _equipment;
+    private InputReader _inputReader;
+    private PlayerCamera _playerCamera;
     private RaycastHit _hitInfo;
-    private void Start()
+    public PlayerCombat(InputReader inputReader, PlayerEquipment equipment, PlayerCamera playerCamera)
     {
-        Assert.IsNotNull(_playerCamera, "PlayerCamera reference is not assigned.");
-        Assert.IsNotNull(_inputReader, "InputReader reference is not assigned.");
-        Assert.IsNotNull(_equipment, "PlayerEquipment reference is not assigned.");
-    }
-    private void OnEnable()
-    {
+        _equipment = equipment;
+        _inputReader = inputReader;
+        _playerCamera = playerCamera;
+
         _inputReader.OnAttackEvent += OnAttack;
-    }
-    private void OnDisable()
-    {
-        _inputReader.OnAttackEvent -= OnAttack;
     }
     private void OnAttack()
     {
@@ -32,5 +27,10 @@ public class PlayerCombat : MonoBehaviour
                 damageable.TakeDamage(_equipment.CurrentWeapon.Damage);
             }
         }
+    }
+
+    public void Dispose()
+    {
+        _inputReader.OnAttackEvent -= OnAttack;
     }
 }

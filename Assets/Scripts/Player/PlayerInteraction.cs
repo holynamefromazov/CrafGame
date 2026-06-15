@@ -1,39 +1,36 @@
+using System;
 using UnityEngine;
-using UnityEngine.Assertions;
 
-public class PlayerInteraction : MonoBehaviour
+public class PlayerInteraction : IDisposable
 {
-    [SerializeField] private PlayerInventory _inventory;
-    [SerializeField] private InputReader _inputReader;
-    [SerializeField] private PlayerCamera _playerCamera;
-    [SerializeField] private float _interactionRange = 1f;
-    [SerializeField] private float _interactionRadius = 0.1f;
-    [SerializeField] private LayerMask _interactionLayerMask = 1 << 6; // Default to "Interactive" layer
+    private PlayerInventory _inventory;
+    private InputReader _inputReader;
+    private PlayerCamera _playerCamera;
+    private float _interactionCylinder;
+    private LayerMask _interactionLayerMask;
+    private float _interactionRange;
     private RaycastHit _hitInfo;
-    private void Start()
-    {
-        Assert.IsNotNull(_inventory, "PlayerInventory reference is not assigned in PlayerInteraction.");
-        Assert.IsNotNull(_inputReader, "InputReader reference is not assigned in PlayerInteraction.");
-        Assert.IsNotNull(_playerCamera, "PlayerCamera reference is not assigned in PlayerInteraction.");
-    }
 
-    private void OnEnable()
+    public PlayerInteraction(GameSettings gameSettings, InputReader inputReader, PlayerCamera playerCamera, PlayerInventory inventory)
     {
+        _inventory = inventory;
+        _inputReader = inputReader;
+        _playerCamera = playerCamera;
+        _interactionRange = gameSettings.interactionRange;
+        _interactionCylinder = gameSettings.interactionCylinder;
+        _interactionLayerMask = gameSettings.interactionLayerMask;
+
         _inputReader.OnInteractEvent += OnInteract;
-        Cursor.lockState = CursorLockMode.Locked;
-        Cursor.visible = false;
     }
 
-    private void OnDisable()
+    public void Dispose()
     {
         _inputReader.OnInteractEvent -= OnInteract;
-        Cursor.lockState = CursorLockMode.None;
-        Cursor.visible = true;
     }
 
     private void OnInteract()
     {
-        if (_playerCamera.GetSphereCastHit(out _hitInfo, _interactionRadius, _interactionRange, _interactionLayerMask))
+        if (_playerCamera.GetSphereCastHit(out _hitInfo, _interactionCylinder, _interactionRange, _interactionLayerMask))
         {
             if (_hitInfo.collider.TryGetComponent(out IInteractable interactable))
             {
@@ -50,14 +47,5 @@ public class PlayerInteraction : MonoBehaviour
             Debug.Log("No interactable or collectable object in range.");
         }
 
-    }
-
-    private void OnDrawGizmosSelected()
-    {
-        if (_playerCamera != null)
-        {
-            Gizmos.color = Color.skyBlue;
-            Gizmos.DrawWireSphere(_playerCamera.transform.position + _playerCamera.transform.forward * _interactionRange, _interactionRadius);
-        }
     }
 }

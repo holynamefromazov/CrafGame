@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-public class InputReader : MonoBehaviour, InputControl.IPlayerActions
+public class InputReader : InputControl.IPlayerActions
 {
     private InputControl _inputControl;
 
@@ -12,18 +12,17 @@ public class InputReader : MonoBehaviour, InputControl.IPlayerActions
     public event System.Action<Vector2> OnCameraControlEvent;
     public event System.Action OnDeviceChangeEvent;
     public bool IsGamepadInput { get; private set; }
-    private void Awake()
+    public InputReader()
     {
         _inputControl = new InputControl();
-
-        // Назначаем этот скрипт как обработчик
         _inputControl.Player.SetCallbacks(this);
+        InputEnable();
     }
-    private void OnEnable()
+    public void InputEnable()
     {
         _inputControl.Player.Enable();
     }
-    private void OnDisable()
+    public void InputDisable()
     {
         _inputControl.Player.Disable();
     }

@@ -2,14 +2,16 @@ using System.Collections.Generic;
 using UnityEngine;
 using System.IO;
 
-public class SaveManager : MonoBehaviour
+public class SaveManager
 {
-    public static SaveManager Instance { get; private set; }
-    [SerializeField] private string saveFileName = "save.json";
+    private string saveFileName;
     private List<ISaveable> saveableObjects = new List<ISaveable>();
     private string savePath => Application.persistentDataPath + "/" + saveFileName;
 
-    private void Awake() => Instance = this;
+    public SaveManager(string saveFileName)
+    {
+        this.saveFileName = saveFileName;
+    }
 
     public void Register(ISaveable saveable) => saveableObjects.Add(saveable);
     public void Unregister(ISaveable saveable) => saveableObjects.Remove(saveable);
@@ -20,7 +22,6 @@ public class SaveManager : MonoBehaviour
             File.Delete(savePath);
         }
     }
-    [ContextMenu("Save")]
     public void SaveGame()
     {
         SaveData data = new SaveData();
@@ -35,7 +36,6 @@ public class SaveManager : MonoBehaviour
         File.WriteAllText(savePath, json);
         Debug.Log("Game saved to " + savePath);
     }
-    [ContextMenu("Load")]
     public void LoadGame()
     {
         if (!File.Exists(savePath))

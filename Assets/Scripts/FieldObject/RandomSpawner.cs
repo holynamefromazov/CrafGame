@@ -6,8 +6,15 @@ public class RandomSpawner : MonoBehaviour, ISpawner, ISaveable
     [SerializeField] BaseSpawnSettings spawnSettings;
     [SerializeField] Transform poolNode;
     [SerializeField] Transform _spawnedRootNode;
+    private SaveManager _saveManager;
     private Dictionary<BaseItem, SimpleObjectsPool> _itemsPool = new Dictionary<BaseItem, SimpleObjectsPool>();
     private Dictionary<GameObject, BaseItem> _spawnedObjects = new Dictionary<GameObject, BaseItem>();
+
+    public void Initialize(SaveManager saveManager)
+    {
+        _saveManager = saveManager;
+        _saveManager.Register(this);
+    }
 
     private void Awake()
     {
@@ -22,12 +29,11 @@ public class RandomSpawner : MonoBehaviour, ISpawner, ISaveable
             _itemsPool.Add(spawnSettings.Items[i],
                 new SimpleObjectsPool(spawnSettings.InitialSize, spawnSettings.MaxSize));
         }
-        SaveManager.Instance.Register(this);
     }
 
     private void OnDestroy()
     {
-        SaveManager.Instance.Unregister(this);
+        _saveManager?.Unregister(this);
     }
 
     public GameObject Spawn(Vector3 position, Quaternion rotation)

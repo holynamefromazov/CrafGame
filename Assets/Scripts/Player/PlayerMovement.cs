@@ -2,25 +2,29 @@ using UnityEngine;
 
 public class PlayerMovement : MonoBehaviour, ISaveable
 {
-    [SerializeField] private CharacterController _characterController;
-    [SerializeField] private InputReader _inputReader;
-    [Header("Settings")]
-    [SerializeField] private float _moveSpeed = 5f;
-    [SerializeField] private float _jumpHeight = 2f;
     [SerializeField] private float _gravity = -9.81f;
+    [SerializeField] private CharacterController _characterController;
+    private InputReader _inputReader;
+    private SaveManager _saveManager;
+    private float _moveSpeed;
+    private float _jumpHeight;
     private Vector2 _moveInput;
     private Vector3 _desiredMove;
     private float _verticalVelocity;
     private bool isGrounded => _characterController.isGrounded;
 
-    private void Awake()
+    public void initialize(GameSettings gameSettings, InputReader inputReader, SaveManager saveManager)
     {
-        SaveManager.Instance.Register(this);
+        _inputReader = inputReader;
+        _saveManager = saveManager;
+        _moveSpeed = gameSettings.moveSpeed;
+        _jumpHeight = gameSettings.jumpHeight;
+        _saveManager.Register(this);
     }
 
     private void OnDestroy()
     {
-        SaveManager.Instance.Unregister(this);
+        _saveManager?.Unregister(this);
     }
 
     private void OnEnable()

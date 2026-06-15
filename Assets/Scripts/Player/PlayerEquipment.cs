@@ -1,13 +1,12 @@
 using UnityEngine;
-using UnityEngine.Assertions;
 
-public class PlayerEquipment : MonoBehaviour
+public class PlayerEquipment
 {
-    [SerializeField] private PlayerInventory _inventory;
+    private PlayerInventory _inventory;
     public IWeapon CurrentWeapon { get; private set; }
-    private void Start()
+    public PlayerEquipment(PlayerInventory inventory)
     {
-        Assert.IsNotNull(_inventory, "PlayerInventory reference is not assigned.");
+        _inventory = inventory;
     }
     public void EquipWeapon(IWeapon weapon)
     {

@@ -1,21 +1,19 @@
 using UnityEngine;
-using UnityEngine.Assertions;
 
 public class PlayerCamera : MonoBehaviour
 {
-    [SerializeField] private Camera _playerCamera;
-    [SerializeField] private InputReader _inputReader;
-    [Header("Settings")]
     [SerializeField] private float _mouseCameraRotationSensitivity = 1f;
     [SerializeField] private float _gamepadCameraRotationSensitivity = 1f;
     [SerializeField] private float _verticalRotationLimit = 60f;
+    [SerializeField] private Camera _playerCamera;
 
+    private InputReader _inputReader;
     private Vector2 _lookDelta;
     private Vector2 _cameraRotation;
-    private void Start()
+
+    public void Initialize(InputReader inputReader)
     {
-        Assert.IsNotNull(_playerCamera, "PlayerCamera reference is not assigned.");
-        Assert.IsNotNull(_inputReader, "InputReader reference is not assigned.");
+        _inputReader = inputReader;
     }
     private void OnEnable()
     {
