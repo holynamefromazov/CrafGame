@@ -4,15 +4,14 @@ using UnityEngine;
 public class MovementGrid : MonoBehaviour
 {
     [SerializeField] private Vector2 _gridSize;
+    public Vector2 gridSize => _gridSize;
     [SerializeField] private float _cellSize;
+    public float cellSize => _cellSize;
     [SerializeField] private LayerMask _layerMask;
     private int _gridCountX;
     private int _gridCountY;
-    private GridCell[,] _grid;
+    public GridCell[,] grid { get; private set; }
 
-    public List<GridCell> path;
-    public List<GridCell> openList;
-    public HashSet<GridCell> closeList;
 
     private void Start()
     {
@@ -24,33 +23,31 @@ public class MovementGrid : MonoBehaviour
 
     void CreateGrid()
     {
-        _grid = new GridCell[_gridCountX, _gridCountY];
-        Vector3 worldBottomLeft = transform.position - Vector3.right * _gridSize.x / 2 - Vector3.forward * _gridSize.y / 2;
+        grid = new GridCell[_gridCountX, _gridCountY];
+        Vector3 worldBottomLeft = transform.position - Vector3.right * _gridSize.x * 0.5f - Vector3.forward * _gridSize.y * 0.5f;
         for (int x = 0; x < _gridCountX; x++)
         {
             for (int y = 0; y < _gridCountY; y++)
             {
-                Vector3 worldPoint = worldBottomLeft + Vector3.right * x * _cellSize + Vector3.forward * y * _cellSize;
-                bool walkable = !Physics.CheckSphere(worldPoint, _cellSize / 2, _layerMask);
+                Vector3 worldPoint = worldBottomLeft + Vector3.right * x * _cellSize + Vector3.forward * y * _cellSize + new Vector3(_cellSize * 0.5f, 0, _cellSize * 0.5f);
+                bool walkable = !Physics.CheckSphere(worldPoint, _cellSize * 0.5f, _layerMask);
 
-                _grid[x, y] = new GridCell(worldPoint, walkable, x, y);
+                grid[x, y] = new GridCell(worldPoint, walkable, x, y);
             }
         }
     }
 
     public GridCell GetGridCell(Vector3 worldPosition)
     {
-        float percentageX = (worldPosition.x + _gridSize.x / 2) / _gridSize.x;
-        float percentageY = (worldPosition.z + _gridSize.y / 2) / _gridSize.y;
-        percentageX = Mathf.Clamp01(percentageX);
-        percentageY = Mathf.Clamp01(percentageY);
+        float percentageX = (worldPosition.x + _gridSize.x * 0.5f) / _gridSize.x;
+        float percentageY = (worldPosition.z + _gridSize.y * 0.5f) / _gridSize.y;
 
-        int x = Mathf.RoundToInt((_gridCountX - 1) * percentageX);
-        int y = Mathf.RoundToInt((_gridCountY - 1) * percentageY);
+        int x = Mathf.Clamp(Mathf.FloorToInt(_gridCountX * percentageX), 0, _gridCountX - 1);
+        int y = Mathf.Clamp(Mathf.FloorToInt(_gridCountY * percentageY), 0, _gridCountY - 1);
 
-        return _grid[x, y];
+        return grid[x, y];
     }
-    public List<GridCell> GetNeighbors(GridCell cell)
+    public List<GridCell> GetNeighborsOfCell(GridCell cell)
     {
         List<GridCell> neighbors = new List<GridCell>();
         for (int x = -1; x <= 1; x++)
@@ -63,7 +60,7 @@ public class MovementGrid : MonoBehaviour
                 int checkY = cell.gridY + y;
                 if (checkX >= 0 && checkX < _gridCountX && checkY >= 0 && checkY < _gridCountY)
                 {
-                    neighbors.Add(_grid[checkX, checkY]);
+                    neighbors.Add(grid[checkX, checkY]);
                 }
             }
         }
@@ -73,34 +70,6 @@ public class MovementGrid : MonoBehaviour
     private void OnDrawGizmos()
     {
         Gizmos.color = Color.white;
-        Gizmos.DrawWireCube(transform.position, new Vector3(_gridSize.x, 0.2f, _gridSize.y));
-
-        if (_grid != null)
-        {
-            foreach (var cell in _grid)
-            {
-                if (path != null && path.Contains(cell))
-                {
-                    Gizmos.color = Color.cyan;
-                }
-                else if (openList != null && openList.Contains(cell))
-                {
-                    Gizmos.color = Color.green;
-                }
-                else if (closeList != null && closeList.Contains(cell))
-                {
-                    Gizmos.color = Color.yellow;
-                }
-                else if (!cell.isWalkable)
-                {
-                    Gizmos.color = Color.black;
-                }
-                else
-                {
-                    Gizmos.color = Color.white;
-                }
-                Gizmos.DrawCube(cell.position, Vector3.one * (_cellSize - 0.1f));
-            }
-        }
+        Gizmos.DrawWireCube(transform.position, new Vector3(gridSize.x, 0.2f, gridSize.y));
     }
 }
